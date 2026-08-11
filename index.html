@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Что блокирует твой финансовый поток? • Диагностика по архетипам</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --emerald: #10b981;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .mystical-bg {
+            background: linear-gradient(145deg, #0f172a 0%, #020617 100%);
+        }
+
+        .gold-accent {
+            color: #d1b06b;
+        }
+
+        .section-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+        }
+
+        .option-btn {
+            background: #1e2937;
+            border: 1px solid #475569;
+            transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .option-btn:hover {
+            background: #334155;
+            border-color: #64748b;
+            transform: translateY(-1px);
+        }
+        
+        .option-btn.selected {
+            background: #166534;
+            border-color: #4ade80;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .progress-bar {
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(to right, #10b981, #4ade80);
+        }
+
+        .archetype-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #166534, #14532d);
+        }
+
+        .test-container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .deep-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .mystical-glow {
+            box-shadow: 0 10px 15px -3px rgb(16 185 129 / 0.1),
+                        0 4px 6px -4px rgb(16 185 129 / 0.1);
+        }
+
+        .navy-gradient {
+            background: linear-gradient(to bottom, #0f172a, #020617);
+        }
+
+        .stat-pill {
+            background: #1e2937;
+            border: 1px solid #475569;
+        }
+
+        .option-text {
+            font-size: 0.975rem;
+            line-height: 1.45;
+        }
+
+        .archetype-name {
+            font-size: 2rem;
+            line-height: 1.05;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .flow-icon {
+            animation: gentle-flow 3s ease infinite;
+        }
+
+        @keyframes gentle-flow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+        }
+
+        .result-description {
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        /* Mobile + Tablet improvements */
+        @media (max-width: 1024px) {
+            .question-card {
+                padding: 1rem !important;
+                border-radius: 1.35rem !important;
+            }
+            
+            .option-btn {
+                padding: 18px 16px !important;
+                font-size: 1rem;
+                min-height: 60px;
+                border-radius: 1rem !important;
+            }
+            
+            #question-text {
+                font-size: 1.25rem !important;
+                line-height: 1.35 !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .question-card {
+                padding: 0.9rem !important;
+                border-radius: 1.2rem !important;
+                margin: 0 4px;
+            }
+            
+            .option-btn {
+                padding: 19px 15px !important;
+                font-size: 1.02rem;
+                min-height: 64px;
+            }
+            
+            #question-text {
+                font-size: 1.18rem !important;
+            }
+            
+            .archetype-name {
+                font-size: 1.6rem !important;
+            }
+            
+            .heading-font {
+                font-size: 2rem !important;
+            }
+        }
+
+        .option-btn:active {
+            transform: scale(0.985);
+            background: #334155;
+        }
+
+        /* Extra mobile friendly */
+        @media (max-width: 640px) {
+            .option-btn {
+                font-size: 1.01rem;
+                padding-top: 21px !important;
+                padding-bottom: 21px !important;
+            }
+            .sticky-progress {
+                padding-top: 4px;
+            }
+        }
+
+        .sticky-progress {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: #020617;
+            padding-top: 4px;
+            margin-bottom: 4px;
+            padding-bottom: 2px;
+        }
+        
+        /* Prevent progress text from breaking */
+        #progress-text, #progress-percent {
+            white-space: nowrap;
+        }
+
+        /* Extra mobile touch targets */
+        .option-btn {
+            touch-action: manipulation;
+        }
+
+            /* Mobile/tablet specific fixes for clean layout (iPad + phones) */
+        @media (max-width: 1024px) {
+            #test-section {
+                padding-bottom: 82px;
+            }
+            
+            /* Hide desktop-only back/anon row */
+            #test-section .lg\\:flex {
+                display: none !important;
+            }
+            
+            /* Hide question number badge on mobile/tablet */
+            #question-number {
+                display: none !important;
+            }
+            
+            /* Make sure progress text stays clean and single-line */
+            .sticky-progress {
+                padding-top: 2px;
+                margin-bottom: 4px;
+            }
+            
+            .sticky-progress .flex {
+                gap: 4px;
+            }
+            
+            /* Larger tap targets on iPad */
+            .option-btn {
+                min-height: 66px !important;
+                padding: 18px 18px !important;
+            }
+            
+            /* Question card comfortable on tablet */
+            .question-card {
+                padding: 1.35rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 mystical-bg">
+    <!-- HEADER / HERO -->
+    <div class="max-w-screen-xl mx-auto">
+        <div id="hero-section" class="px-6 pt-10 pb-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Logo / Badge -->
+                <div class="flex justify-center mb-6">
+                    <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-slate-900 border border-slate-700">
+                        <div class="flex items-center gap-x-1.5">
+                            <i class="fa-solid fa-infinity text-emerald-400"></i>
+                            <span class="text-sm font-semibold tracking-wider text-emerald-300">ЭНЕРГИЯ ИЗОБИЛИЯ</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl leading-[1.05] font-bold heading-font tracking-tighter mb-3">
+                    Что сейчас блокирует<br>твой <span class="gold-accent">финансовый поток</span>?
+                </h1>
+                
+                <p class="max-w-lg mx-auto text-xl text-slate-300 mt-2 mb-1">
+                    Диагностика по архетипам
+                </p>
+                
+                <div class="max-w-md mx-auto">
+                    <p class="text-slate-400 text-[15px] leading-relaxed mt-4">
+                        Не банальные вопросы про деньги.<br>
+                        Глубокая проверка твоих отношений с энергией изобилия.
+                    </p>
+                </div>
+                
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="startTest()"
+                            class="group px-9 py-4 bg-emerald-600 hover:bg-emerald-500 transition-all font-semibold rounded-3xl flex items-center justify-center gap-x-3 text-white shadow-lg shadow-emerald-900/30 text-base">
+                        <span>Начать диагностику</span>
+                        <i class="fa-solid fa-arrow-right group-active:translate-x-0.5 transition-transform"></i>
+                    </button>
+                    
+                    <button onclick="showInfoModal()"
+                            class="px-6 py-4 text-sm font-medium text-slate-300 hover:text-slate-200 flex items-center gap-x-2 transition-colors">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span>Как это работает</span>
+                    </button>
+                </div>
+                
+                <div class="mt-7 flex items-center justify-center gap-x-2 text-xs text-slate-500">
+                    <div class="flex -space-x-1">
+                        <div class="w-5 h-5 rounded-full bg-emerald-900 border border-emerald-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-emerald-900 overflow-hidden"><img src="https://i.pravatar.cc/20?img=28" class="w-full h-full object-cover"></div>
+                        <div class="w-5 h-5 rounded-full bg-emerald-900 border border-emerald-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-emerald-900 overflow-hidden"><img src="https://i.pravatar.cc/20?img=47" class="w-full h-full object-cover"></div>
+                        <div class="w-5 h-5 rounded-full bg-emerald-900 border border-emerald-800 ring-1 ring-offset-2 ring-offset-slate-950 ring-emerald-900 overflow-hidden"><img src="https://i.pravatar.cc/20?img=40" class="w-full h-full object-cover"></div>
+                    </div>
+                    <span class="text-[10.5px]">Пройдено более 4 800 человек</span>
+                </div>
+                
+                <!-- Saved result banner -->
+                <div id="saved-result-banner" onclick="loadSavedResult()" 
+                     class="hidden mt-5 max-w-[270px] mx-auto cursor-pointer">
+                    <div class="flex items-center justify-center gap-x-2 text-xs bg-slate-900 hover:bg-slate-800 border border-emerald-800 text-emerald-300 transition-colors px-4 py-[9px] rounded-3xl font-medium active:bg-slate-700">
+                        <i class="fa-solid fa-history"></i>
+                        <span>Посмотреть мой последний результат</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STATS BAR -->
+        <div class="max-w-3xl mx-auto px-6 pb-8">
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl px-4 py-3 flex items-center justify-center gap-x-3">
+                    <div>
+                        <div class="text-xs font-medium text-slate-400">Вопросов</div>
+                        <div class="text-xl font-semibold">12</div>
+                    </div>
+                    <div class="w-px h-7 bg-slate-700"></div>
+                    <div class="text-xs text-emerald-400 flex items-center gap-1">
+                        <i class="fa-solid fa-clock"></i>
+                        <span class="font-medium">7–10 мин</span>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl px-4 py-3 flex items-center justify-center">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                        <div>
+                            <div class="text-xs text-slate-400">Точность</div>
+                            <div class="text-sm font-semibold">92% пользователей</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl px-4 py-3 flex items-center justify-center gap-x-[6px]">
+                    <div class="text-xs leading-none">
+                        <span class="font-semibold text-emerald-400">6</span><br>
+                        <span class="text-[10.5px]">архетипов</span>
+                    </div>
+                    <div class="text-[9.5px] text-slate-400">блоков</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TEST SECTION -->
+    <div id="test-section" class="hidden max-w-3xl mx-auto px-5 pb-12">
+        <div class="test-container">
+            
+            <!-- Progress (sticky on mobile/tablet) - clean single row -->
+            <div class="sticky-progress px-2">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span id="progress-text" class="text-xs font-semibold tracking-[0.6px] text-emerald-300">ВОПРОС 1 ИЗ 12</span>
+                    <span id="progress-percent" class="text-xs font-semibold text-slate-300">8%</span>
+                </div>
+                
+                <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-bar h-1.5 rounded-full transition-all" style="width: 8%"></div>
+                </div>
+            </div>
+            
+            <!-- Question Card -->
+            <div class="question-card border border-slate-700 rounded-3xl p-7 shadow-xl">
+                <div class="mb-6">
+                    <div id="question-number" 
+                         class="inline-flex items-center px-3 py-1 text-xs font-bold tracking-[1px] rounded-2xl bg-slate-800 text-emerald-300 mb-3">
+                        ВОПРОС <span id="q-num">1</span>
+                    </div>
+                    
+                    <h2 id="question-text" 
+                        class="text-[1.32rem] leading-tight font-semibold text-white">
+                    </h2>
+                </div>
+                
+                <!-- Options -->
+                <div id="options-container" class="space-y-2.5">
+                    <!-- Options populated via JS -->
+                </div>
+            </div>
+            
+            <!-- Desktop-only back row (hidden on tablet/mobile) -->
+            <div class="flex justify-between items-center mt-5 px-1 lg:flex hidden">
+                <button onclick="prevQuestion()" 
+                        id="back-btn"
+                        class="px-4 py-2 flex items-center text-sm font-medium text-slate-400 hover:text-slate-300 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>
+                    <span>Назад</span>
+                </button>
+                
+                <div class="text-xs text-slate-500 flex items-center">
+                    <i class="fa-solid fa-shield-halved mr-1.5 text-xs"></i> 
+                    <span>Ответы анонимны</span>
+                </div>
+            </div>
+
+            <!-- SINGLE CLEAN FIXED BOTTOM NAV BAR for mobile & tablet -->
+            <div id="mobile-bottom-bar" class="fixed bottom-0 left-0 right-0 bg-slate-950 border-t border-slate-700 px-4 py-[10px] z-[60] lg:hidden">
+                <div class="flex items-center justify-between max-w-[380px] mx-auto">
+                    <button onclick="prevQuestion()" 
+                            class="flex items-center gap-2 px-6 py-[10px] bg-slate-900 border border-slate-700 rounded-2xl text-emerald-300 text-sm active:bg-slate-800 touch-manipulation">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span class="font-medium text-sm">Назад</span>
+                    </button>
+                    
+                    <div class="text-center px-2">
+                        <span id="mobile-q-counter" class="font-bold text-emerald-300 text-sm">1 / 12</span>
+                    </div>
+                    
+                    <div class="px-3.5 py-[7px] text-[11px] bg-slate-900 border border-slate-700 rounded-2xl text-emerald-300/70 flex items-center gap-1">
+                        <i class="fa-solid fa-sync-alt text-[10px]"></i>
+                        <span class="font-medium">Автосохранение</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RESULTS SECTION -->
+    <div id="results-section" class="hidden max-w-3xl mx-auto px-5 pb-14">
+        <div class="test-container">
+            
+            <!-- Result Header -->
+            <div class="mb-6 text-center">
+                <div class="inline-flex items-center justify-center gap-2 px-4 py-1 bg-emerald-900/30 border border-emerald-800 rounded-3xl mb-3">
+                    <i class="fa-solid fa-check-double text-emerald-400"></i>
+                    <span class="text-xs font-bold tracking-wider text-emerald-300">ДИАГНОСТИКА ЗАВЕРШЕНА</span>
+                </div>
+                
+                <h2 class="text-3xl font-bold heading-font tracking-tight">Твой главный блок</h2>
+            </div>
+            
+            <!-- Main Result Card -->
+            <div id="result-card" class="section-card border border-emerald-900/70 rounded-3xl overflow-hidden shadow-2xl">
+                
+                <!-- Archetype Header -->
+                <div class="result-header px-7 pt-7 pb-6">
+                    <div class="flex items-center gap-x-4">
+                        <div id="result-emoji" 
+                             class="w-14 h-14 flex-shrink-0 flex items-center justify-center text-5xl">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-x-2">
+                                <span id="result-name" class="archetype-name font-bold text-white"></span>
+                            </div>
+                            <div class="text-emerald-300 text-sm font-medium mt-0.5">ТВОЙ ДОМИНИРУЮЩИЙ АРХЕТИП</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="px-7 py-6">
+                    
+                    <!-- Description -->
+                    <div>
+                        <h4 class="font-semibold text-emerald-300 text-xs tracking-wider mb-1.5">ЧТО ЭТО ЗНАЧИТ</h4>
+                        <p id="result-description" class="result-description text-slate-200"></p>
+                    </div>
+                    
+                    <div class="my-5 border-t border-slate-700"></div>
+                    
+                    <!-- Manifestation -->
+                    <div>
+                        <h4 class="font-semibold text-emerald-300 text-xs tracking-wider mb-1.5">КАК ЭТО БЛОКИРУЕТ ФИНАНСОВЫЙ ПОТОК</h4>
+                        <p id="result-manifestation" class="result-description text-slate-300"></p>
+                    </div>
+                    
+                    <div class="my-5 border-t border-slate-700"></div>
+                    
+                    <!-- Insight -->
+                    <div>
+                        <h4 class="font-semibold text-emerald-300 text-xs tracking-wider mb-1.5">КЛЮЧ К ОСВОБОЖДЕНИЮ</h4>
+                        <p id="result-insight" class="result-description text-slate-200 font-medium"></p>
+                    </div>
+                    
+                    <!-- Quick Tips -->
+                    <div class="mt-6">
+                        <h4 class="font-semibold text-emerald-300 text-xs tracking-wider mb-3">ПЕРВЫЕ ШАГИ К ТРАНСФОРМАЦИИ</h4>
+                        <div id="result-tips" class="space-y-[7px]">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Score breakdown (subtle) -->
+            <div class="mt-5 px-1">
+                <div class="flex justify-between items-center mb-2 px-1">
+                    <span class="text-xs font-medium text-slate-400">Распределение блоков</span>
+                    <button onclick="showAllArchetypes()" 
+                            class="text-xs px-2.5 py-1 bg-slate-900 hover:bg-slate-800 transition-colors border border-slate-700 text-emerald-300 rounded-xl font-medium text-[10.5px]">
+                        <i class="fa-solid fa-list mr-1"></i> 
+                        <span>Все архетипы</span>
+                    </button>
+                </div>
+                
+                <div id="score-breakdown" class="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+                    <!-- JS populated -->
+                </div>
+            </div>
+            
+            <!-- CTA -->
+            <div class="mt-8 bg-slate-900 border border-emerald-800/70 rounded-3xl p-7">
+                <div class="text-center">
+                    <div class="mx-auto w-9 h-9 flex items-center justify-center rounded-2xl bg-emerald-900/30 mb-3">
+                        <i class="fa-solid fa-handshake text-emerald-400 text-xl"></i>
+                    </div>
+                    
+                    <h3 class="font-semibold text-xl">Готовы освободить этот блок?</h3>
+                    <p class="text-slate-400 text-sm mt-1 max-w-sm mx-auto">
+                        Ты увидела корень. Теперь самое время трансформировать его и запустить мощный финансовый поток.
+                    </p>
+                    
+                    <div class="mt-5 flex flex-col items-center gap-2">
+                        <!-- Main consultation button -->
+                        <button onclick="bookConsultation()"
+                                class="w-full max-w-[290px] transition-all font-semibold py-[16px] flex items-center justify-center gap-x-2 bg-white text-emerald-900 hover:bg-emerald-50 rounded-3xl text-sm font-semibold active:scale-[0.985]">
+                            <span>Записаться на консультацию</span>
+                        </button>
+                        
+                        <!-- Personal link directly below -->
+                        <a href="https://max.ru/u/f9LHodD0cOLDJfHfiy6Xm2HHjjnxGsoU-XObuQPhdGaVGiMR8p4Z5wS2D-k" 
+                           target="_blank"
+                           class="flex items-center justify-center gap-x-1.5 text-emerald-300 hover:text-emerald-200 text-xs font-medium py-1 transition-colors">
+                            <span>или написать мне напрямую в личку</span>
+                            <i class="fa-solid fa-external-link-alt text-[9px]"></i>
+                        </a>
+                        
+                        <div class="flex items-center gap-x-2 w-full max-w-[290px] pt-1">
+                            <button onclick="restartTest()" 
+                                    class="flex-1 transition-all py-2.5 items-center justify-center gap-x-2 border border-slate-600 hover:bg-slate-800 text-xs flex font-medium rounded-3xl">
+                                <i class="fa-solid fa-redo mr-1.5 text-xs"></i>
+                                <span>Пройти заново</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 text-center">
+                        <div class="text-[10px] text-slate-500">
+                            Консультация 60 мин • Глубокая работа с твоим архетипом
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- ALL ARCHETYPES MODAL -->
+    <div id="all-archetypes-modal" onclick="if (event.target.id === 'all-archetypes-modal') hideAllArchetypes()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-5">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-[820px] w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl">
+            
+            <div class="px-6 py-5 border-b border-slate-700 flex items-center justify-between">
+                <div>
+                    <span class="font-semibold">Все архетипы блоков</span>
+                </div>
+                <button onclick="hideAllArchetypes()" class="text-slate-400 hover:text-white px-2 py-1">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-3" id="all-archetypes-grid">
+                <!-- Populated by JS -->
+            </div>
+            
+            <div class="px-6 py-4 bg-slate-950 flex justify-end border-t border-slate-700">
+                <button onclick="hideAllArchetypes()" 
+                        class="px-5 text-sm py-2 text-emerald-300 font-medium hover:bg-emerald-900/30 rounded-2xl px-4">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOOKING MODAL -->
+    <div id="booking-modal" onclick="if (event.target.id === 'booking-modal') hideBookingModal()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] flex items-center justify-center p-5">
+        <div onclick="event.stopImmediatePropagation()" class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden">
+            
+            <div class="px-6 pt-5 pb-3">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-semibold text-xl">Записаться на консультацию</h3>
+                        <p class="text-xs text-emerald-300 mt-0.5">Глубокая работа с твоим архетипом</p>
+                    </div>
+                    <button onclick="hideBookingModal()" class="text-slate-400 hover:text-white text-xl leading-none px-1">&times;</button>
+                </div>
+            </div>
+            
+            <div class="px-6 py-1">
+                <div class="mb-5">
+                    <div id="booking-archetype" class="flex items-center gap-2 bg-slate-800 rounded-2xl px-3 py-2 text-sm">
+                        <!-- filled by JS -->
+                    </div>
+                </div>
+                
+                <form id="booking-form" onsubmit="submitBooking(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1">Имя</label>
+                            <input type="text" id="booking-name" value="Анна" 
+                                   class="w-full px-4 py-3 bg-slate-800 border border-slate-700 text-sm rounded-2xl focus:outline-none focus:border-emerald-600">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Telegram</label>
+                                <input type="text" id="booking-tg" value="@anna_flow" 
+                                       class="w-full px-4 py-3 bg-slate-800 border border-slate-700 text-sm rounded-2xl focus:outline-none focus:border-emerald-600">
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Email</label>
+                                <input type="email" id="booking-email" value="anna@example.com" 
+                                       class="w-full px-4 py-3 bg-slate-800 border border-slate-700 text-sm rounded-2xl focus:outline-none focus:border-emerald-600">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-xs font-semibold text-slate-300 block mb-1">Что хочешь проработать в первую очередь?</label>
+                            <textarea id="booking-message" rows="2" 
+                                      class="w-full px-4 py-3 text-sm bg-slate-800 border border-slate-700 rounded-2xl focus:outline-none focus:border-emerald-600">Хочу освободить блок [ARCHETYPE_NAME] и запустить финансовый поток</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex items-center gap-x-3">
+                        <button type="submit" 
+                                class="flex-1 transition-colors py-3.5 bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold rounded-3xl">
+                            Отправить заявку
+                        </button>
+                        
+                        <button type="button" onclick="hideBookingModal()" 
+                                class="flex-1 transition-colors py-3.5 border border-slate-600 hover:bg-slate-800 text-sm font-medium rounded-3xl">
+                            Отмена
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="px-6 py-4 bg-slate-950 text-center border-t border-slate-700">
+                <div class="text-xs text-slate-400">
+                    Я свяжусь с тобой в течение 24 часов
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Thank you toast / modal -->
+    <div id="thank-you-modal" onclick="hideThankYou()" class="hidden fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-[70]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-slate-900 border border-emerald-800 w-full md:w-[380px] md:rounded-3xl rounded-t-3xl p-6 md:mx-auto">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center w-10 h-10 rounded-full bg-emerald-900 mb-4">
+                    <i class="fa-solid fa-check text-emerald-400 text-2xl"></i>
+                </div>
+                
+                <h4 class="font-semibold text-xl">Заявка отправлена!</h4>
+                <p class="text-sm mt-1.5 text-slate-300">Спасибо! Я получила твою заявку и свяжусь с тобой в ближайшие 24 часа.</p>
+                
+                <div class="mt-6">
+                    <button onclick="hideThankYou(); restartTest();" 
+                            class="px-8 py-[9px] text-sm font-medium text-emerald-300 hover:text-emerald-200 transition-colors">
+                        Вернуться к тесту
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#10b981');
+            
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            'heading': ['Playfair Display', 'Georgia', 'serif']
+                        }
+                    }
+                }
+            };
+        }
+        
+        // ARCHETYPES DATA
+        const archetypes = {
+            "самозванец": {
+                name: "Самозванец",
+                emoji: "🎭",
+                color: "#64748b",
+                description: "Ты чувствуешь, что не заслуживаешь своего успеха и денег. Даже когда всё идёт хорошо, внутри звучит голос: «Это не про меня», «Я недостаточно хороша» или «Скоро меня разоблачат».",
+                manifestation: "Ты занижаешь свои цены, отказываешься от выгодных предложений и возможностей, саботажируешь рост. Деньги приходят, но ты быстро их «отдаёшь» или не позволяешь им задерживаться.",
+                insight: "Ты уже достаточно. Успех — это не награда за бесконечные доказательства, а естественное состояние для того, кто уже прошёл путь.",
+                tips: [
+                    "Запиши 10 доказательств своей ценности и компетентности",
+                    "Практикуй аффирмацию: «Я достойна получать в полной мере»",
+                    "Начни с малого: назови свою реальную цену в следующем предложении"
+                ]
+            },
+            "мученица": {
+                name: "Мученица",
+                emoji: "🙏",
+                color: "#854d0e",
+                description: "Ты привыкла отдавать, помогать и жертвовать. Получать деньги, признание и удовольствие кажется эгоистичным и даже греховным. «Я должна помогать» — твой главный внутренний закон.",
+                manifestation: "Ты работаешь за копейки, даёшь услуги бесплатно или с большой скидкой, не можешь отказать клиентам. Деньги текут мимо, потому что ты подсознательно не позволяешь себе их удерживать и наслаждаться.",
+                insight: "Получение — это тоже акт любви и служения. Ты не можешь давать из пустоты. Сначала наполни себя.",
+                tips: [
+                    "Установи жёсткие границы: «Я помогаю тем, кто ценит мой труд»",
+                    "Практикуй получать: принимай комплименты без оправданий",
+                    "Пересмотри цены — начни с повышения на 20%"
+                ]
+            },
+            "хранитель_бедности": {
+                name: "Хранитель Бедности",
+                emoji: "🏚️",
+                color: "#854d0e",
+                description: "Ты несёшь на себе родовые установки: «Деньги даются тяжело», «Богатство — это грех», «Мы всегда жили скромно». Даже если ты выросла в другой среде, эти программы продолжают работать.",
+                manifestation: "Ты подсознательно выбираешь трудные пути, боишься выделяться, саботажируешь рост и большие деньги. Успех кажется предательством по отношению к предкам.",
+                insight: "Ты можешь почтить своих предков, не повторяя их судьбу. Изобилие — это новый родовой дар, который ты можешь передать дальше.",
+                tips: [
+                    "Проведи ритуал: «Я освобождаю род от этого бремени и выбираю изобилие»",
+                    "Исследуй семейные истории о деньгах и запиши их",
+                    "Выбери новую историю: «В моей семье теперь деньги текут легко»"
+                ]
+            },
+            "саботажник": {
+                name: "Сабботажник",
+                emoji: "🌀",
+                color: "#7c3aed",
+                description: "Ты постоянно оказываешься на пороге прорыва — и в этот момент что-то «идёт не так». Страх успеха сильнее желания. Ты боишься, что успех изменит тебя, разрушит отношения или заберёт привычный комфорт.",
+                manifestation: "Ты начинаешь проекты с энтузиазмом, но не доводишь до конца. Привлекаешь клиентов и возможности, а потом их отталкиваешь. Прорывы всегда срываются в последний момент.",
+                insight: "Успех — это не потеря контроля, а расширение твоей силы. Ты можешь иметь и большое изобилие, и гармоничную жизнь одновременно.",
+                tips: [
+                    "Перед важным шагом проведи «ритуал принятия успеха» (5 минут визуализации)",
+                    "Запиши все страхи успеха и проработай каждый из них",
+                    "Найди 3 примера женщин, которые успешно сочетают успех и гармонию"
+                ]
+            },
+            "контролёр": {
+                name: "Контролёр",
+                emoji: "⚖️",
+                color: "#0e7490",
+                description: "Ты не доверяешь потоку жизни и Вселенной. Деньги должны быть под полным контролем, иначе они «уплывут». Ты боишься расслабиться, отпустить и позволить деньгам течь свободно.",
+                manifestation: "Ты микроменеджментишь каждый рубль. Не позволяешь себе спонтанных трат, инвестиций или отдыха. Деньги не текут свободно, потому что ты держишь их слишком сильно и не позволяешь энергии двигаться.",
+                insight: "Доверие к потоку не означает бездействие. Это умение действовать из состояния потока и доверия, а не из страха.",
+                tips: [
+                    "Каждый день отдавай 1% от дохода (на благотворительность или себе)",
+                    "Практикуй «отпускание»: раз в неделю не планируй расходы",
+                    "Работай с доверием: медитации и аффирмации на тему «Я доверяю потоку»"
+                ]
+            },
+            "избегатель": {
+                name: "Избегатель",
+                emoji: "🌫️",
+                color: "#64748b",
+                description: "Ты избегаешь смотреть в глаза своим финансам. Бухгалтерия, ценообразование, продажи и разговоры о деньгах — это территория дискомфорта. Ты откладываешь важные финансовые действия.",
+                manifestation: "Ты не знаешь точную картину своих финансов. Не ведёшь учёт. Избегаешь разговоров о деньгах. Твой потенциал огромен, но он остаётся нереализованным из-за избегания.",
+                insight: "Деньги любят внимание. Когда ты начинаешь видеть, ценить и управлять своим финансовым потоком, он начинает расти многократно.",
+                tips: [
+                    "Начни с простого: каждый день записывай доходы и расходы",
+                    "Установи еженедельный ритуал «финансовый чек-ин» (20 минут)",
+                    "Практикуй благодарность: каждый день благодари за каждый полученный рубль"
+                ]
+            }
+        }
+        
+        // QUESTIONS DATA
+        let questions = [
+            {
+                text: "Когда ты получаешь крупную сумму денег, какая мысль приходит первой?",
+                options: [
+                    { text: "«Я не заслуживаю этого. Наверное, ошибка.»", arch: "самозванец" },
+                    { text: "«Нужно сразу поделиться с теми, кому хуже.»", arch: "мученица" },
+                    { text: "«В нашей семье таких денег никогда не было.»", arch: "хранитель_бедности" },
+                    { text: "«Надо быстро всё спланировать и не расслабляться.»", arch: "контролёр" }
+                ]
+            },
+            {
+                text: "Что ты чувствуешь, когда клиент говорит, что готов заплатить больше твоей обычной цены?",
+                options: [
+                    { text: "Я чувствую себя неуютно и снижаю цену", arch: "самозванец" },
+                    { text: "Я радуюсь, но тут же думаю, как это использовать на благо других", arch: "мученица" },
+                    { text: "Я вспоминаю родовые истории о том, что большие деньги — это опасно", arch: "хранитель_бедности" },
+                    { text: "Я начинаю откладывать момент и искать другие варианты", arch: "избегатель" }
+                ]
+            },
+            {
+                text: "Какой сценарий наиболее знаком тебе в финансах?",
+                options: [
+                    { text: "Я начинаю проект с энтузиазмом, но на пике теряю интерес или саботирую", arch: "саботажник" },
+                    { text: "Я всегда работаю больше других, но денег всё равно мало", arch: "мученица" },
+                    { text: "Я тщательно контролирую каждый расход и не позволяю себе спонтанных трат", arch: "контролёр" },
+                    { text: "Я избегаю смотреть на реальную картину финансов", arch: "избегатель" }
+                ]
+            },
+            {
+                text: "Что происходит с тобой, когда кто-то из окружения начинает зарабатывать значительно больше?",
+                options: [
+                    { text: "Я сравниваю себя и чувствую, что я недостаточно хороша", arch: "самозванец" },
+                    { text: "Я думаю, что им это «повезло», а мне так не бывает", arch: "хранитель_бедности" },
+                    { text: "Я начинаю искать, в чём подвох и как это может закончиться", arch: "саботажник" },
+                    { text: "Я сразу начинаю помогать им советами или поддержкой", arch: "мученица" }
+                ]
+            },
+            {
+                text: "Как ты относишься к ведению финансовой отчётности и планированию?",
+                options: [
+                    { text: "Я стараюсь не смотреть на цифры — это вызывает тревогу", arch: "избегатель" },
+                    { text: "Я веду детальный учёт, но чувствую, что всё равно мало контролирую", arch: "контролёр" },
+                    { text: "Я считаю, что деньги сами по себе не главное, и не уделяю этому внимания", arch: "мученица" },
+                    { text: "Я боюсь увидеть, сколько я действительно могу зарабатывать", arch: "самозванец" }
+                ]
+            },
+            {
+                text: "Когда ты ставишь перед собой амбициозную финансовую цель, что обычно происходит?",
+                options: [
+                    { text: "Я быстро теряю веру и начинаю саботировать шаги к ней", arch: "саботажник" },
+                    { text: "Я чувствую, что это «не для таких, как я»", arch: "самозванец" },
+                    { text: "Я вспоминаю, что в роду никто не достигал таких высот", arch: "хранитель_бедности" },
+                    { text: "Я откладываю начало на потом", arch: "избегатель" }
+                ]
+            },
+            {
+                text: "Как ты себя чувствуешь, когда нужно попросить деньги за свою работу?",
+                options: [
+                    { text: "Мне стыдно и неудобно называть реальную стоимость", arch: "самозванец" },
+                    { text: "Я думаю о том, что клиенту может быть тяжело платить", arch: "мученица" },
+                    { text: "Я держусь за низкие цены, потому что так «принято»", arch: "хранитель_бедности" },
+                    { text: "Я боюсь потерять клиента, если назову честную цену", arch: "контролёр" }
+                ]
+            },
+            {
+                text: "Что ты делаешь, когда финансовые дела идут хорошо?",
+                options: [
+                    { text: "Я начинаю беспокоиться, что это временно", arch: "саботажник" },
+                    { text: "Я сразу ищу, кому можно помочь этими деньгами", arch: "мученица" },
+                    { text: "Я не позволяю себе наслаждаться и сразу планирую следующий шаг", arch: "контролёр" },
+                    { text: "Я стараюсь не обращать на это внимания, чтобы не «сглазить»", arch: "избегатель" }
+                ]
+            },
+            {
+                text: "Какая фраза наиболее близка к твоим убеждениям?",
+                options: [
+                    { text: "«Деньги должны тяжело зарабатываться»", arch: "хранитель_бедности" },
+                    { text: "«Я должна всегда помогать другим, даже в ущерб себе»", arch: "мученица" },
+                    { text: "«Я не готова к такому уровню успеха»", arch: "самозванец" },
+                    { text: "«Лучше не выделяться, чтобы не привлекать внимание»", arch: "саботажник" }
+                ]
+            },
+            {
+                text: "Как ты реагируешь на неудачи или провалы в финансовой сфере?",
+                options: [
+                    { text: "Я принимаю их как подтверждение, что я не достойна успеха", arch: "самозванец" },
+                    { text: "Я начинаю винить себя и работать ещё больше", arch: "мученица" },
+                    { text: "Я полностью теряю интерес и откладываю всё на неопределённый срок", arch: "избегатель" },
+                    { text: "Я анализирую, что пошло не так, и пытаюсь взять ещё больше под контроль", arch: "контролёр" }
+                ]
+            },
+            {
+                text: "Что для тебя означает «иметь много денег»?",
+                options: [
+                    { text: "Ответственность, которую я не готова нести", arch: "саботажник" },
+                    { text: "Возможность помогать большему количеству людей", arch: "мученица" },
+                    { text: "Что-то, что доступно «не таким, как я»", arch: "самозванец" },
+                    { text: "Риск потерять всё, если не держать всё под контролем", arch: "контролёр" }
+                ]
+            },
+            {
+                text: "Как ты относишься к инвестициям, рискам и новым финансовым возможностям?",
+                options: [
+                    { text: "Я предпочитаю не рисковать и держаться за то, что есть", arch: "контролёр" },
+                    { text: "Я боюсь потерять деньги, поэтому избегаю всего нового", arch: "избегатель" },
+                    { text: "Я думаю, что это не для меня — только для «других»", arch: "самозванец" },
+                    { text: "Я вспоминаю истории предков о потерях и осторожничаю", arch: "хранитель_бедности" }
+                ]
+            }
+        ]
+        
+        // STATE
+        let currentQuestion = 0
+        let scores = {}
+        let userAnswers = []
+        
+        function initScores() {
+            scores = {}
+            Object.keys(archetypes).forEach(key => {
+                scores[key] = 0
+            })
+            userAnswers = []
+        }
+        
+        function startTest() {
+            document.getElementById('hero-section').classList.add('hidden')
+            document.getElementById('test-section').classList.remove('hidden')
+            
+            initScores()
+            currentQuestion = 0
+            renderQuestion()
+            
+            // Show the bottom bar on mobile + tablet (lg:hidden already in CSS)
+            const mobileBar = document.getElementById('mobile-bottom-bar')
+            if (mobileBar) {
+                mobileBar.style.display = 'block'
+                mobileBar.classList.remove('hidden')
+                // Ensure it is always visible on smaller screens
+                if (window.innerWidth < 1025) {
+                    mobileBar.style.display = 'block'
+                }
+            }
+        }
+        
+        function renderQuestion() {
+            const q = questions[currentQuestion]
+            const container = document.getElementById('options-container')
+            const progressBar = document.getElementById('progress-bar')
+            const progressText = document.getElementById('progress-text')
+            const progressPercent = document.getElementById('progress-percent')
+            
+            // Update progress
+            const progress = Math.round(((currentQuestion) / questions.length) * 100)
+            progressBar.style.width = progress + '%'
+            progressPercent.innerHTML = progress + '%'
+            progressText.innerHTML = `ВОПРОС ${currentQuestion + 1} ИЗ ${questions.length}`
+            
+            // Question number
+            document.getElementById('q-num').innerHTML = currentQuestion + 1
+            
+            // Mobile counter (always update)
+            const mobileCounter = document.getElementById('mobile-q-counter')
+            if (mobileCounter) mobileCounter.innerHTML = `${currentQuestion + 1} / 12`
+            
+            // Question text
+            document.getElementById('question-text').innerHTML = q.text
+            
+            // Clear options
+            container.innerHTML = ''
+            
+            // Create options
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button')
+                btn.className = `option-btn w-full text-left px-5 py-[15.5px] rounded-2xl flex items-center gap-x-3 group`
+                
+                btn.innerHTML = `
+                    <div class="flex-1">
+                        <span class="option-text text-slate-100 group-hover:text-white">${option.text}</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fa-solid fa-chevron-right text-emerald-400/70 group-hover:text-emerald-400 transition-colors"></i>
+                    </div>
+                `
+                
+                btn.onclick = () => selectOption(option.arch, btn)
+                
+                container.appendChild(btn)
+            })
+            
+            // Back button visibility (only the desktop one; mobile always shows its own)
+            const backBtn = document.getElementById('back-btn')
+            if (backBtn) {
+                backBtn.style.visibility = currentQuestion === 0 ? 'hidden' : 'visible'
+            }
+        }
+        
+        function selectOption(arch, element) {
+            // Deselect all
+            const allOptions = document.querySelectorAll('#options-container button')
+            allOptions.forEach(opt => opt.classList.remove('selected'))
+            
+            // Select current
+            element.classList.add('selected')
+            
+            // Save answer
+            userAnswers[currentQuestion] = arch
+            scores[arch] = (scores[arch] || 0) + 1
+            
+            // Move to next question after short delay
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++
+                    renderQuestion()
+                } else {
+                    showResults()
+                }
+            }, 420)
+        }
+        
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                // Remove previous answer if exists
+                const previousArch = userAnswers[currentQuestion - 1]
+                if (previousArch) {
+                    scores[previousArch] = Math.max(0, (scores[previousArch] || 0) - 1)
+                }
+                
+                currentQuestion--
+                userAnswers[currentQuestion] = null
+                renderQuestion()
+            }
+        }
+        
+        function calculateDominant() {
+            let maxScore = 0
+            let dominant = null
+            let allScores = []
+            
+            Object.keys(scores).forEach(key => {
+                const score = scores[key]
+                allScores.push({ arch: key, score: score })
+                
+                if (score > maxScore) {
+                    maxScore = score
+                    dominant = key
+                }
+            })
+            
+            // Sort scores desc
+            allScores.sort((a, b) => b.score - a.score)
+            
+            return {
+                dominant: dominant,
+                score: maxScore,
+                all: allScores
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('test-section').classList.add('hidden')
+            document.getElementById('results-section').classList.remove('hidden')
+            
+            // Hide mobile bottom bar
+            const mobileBar = document.getElementById('mobile-bottom-bar')
+            if (mobileBar) {
+                mobileBar.style.display = 'none'
+                mobileBar.classList.add('hidden')
+            }
+            
+            const result = calculateDominant()
+            const dominantArch = archetypes[result.dominant]
+            
+            // Fill main result card
+            document.getElementById('result-emoji').innerHTML = dominantArch.emoji
+            document.getElementById('result-name').innerHTML = dominantArch.name
+            document.getElementById('result-description').innerHTML = dominantArch.description
+            document.getElementById('result-manifestation').innerHTML = dominantArch.manifestation
+            document.getElementById('result-insight').innerHTML = dominantArch.insight
+            
+            // Tips
+            const tipsContainer = document.getElementById('result-tips')
+            tipsContainer.innerHTML = ''
+            
+            dominantArch.tips.forEach(tip => {
+                const div = document.createElement('div')
+                div.className = `flex items-start gap-x-3 text-sm`
+                div.innerHTML = `
+                    <div class="flex-shrink-0 mt-1">
+                        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                    </div>
+                    <div class="text-slate-300">${tip}</div>
+                `
+                tipsContainer.appendChild(div)
+            })
+            
+            // Score breakdown
+            renderScoreBreakdown(result.all)
+            
+            // Save result
+            saveResult(result)
+            
+            // Scroll to top of results
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        
+        // === SAVE RESULTS ===
+        function saveResult(result) {
+            const dominantArch = archetypes[result.dominant]
+            
+            const savedData = {
+                dominant: result.dominant,
+                name: dominantArch.name,
+                emoji: dominantArch.emoji,
+                scores: result.all,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })
+            }
+            
+            try {
+                localStorage.setItem('financial_flow_test_result', JSON.stringify(savedData))
+            } catch(e) {}
+            
+            // Show banner on hero if needed (when returning)
+            updateSavedBanner()
+        }
+        
+        function updateSavedBanner() {
+            const banner = document.getElementById('saved-result-banner')
+            if (!banner) return
+            
+            const saved = localStorage.getItem('financial_flow_test_result')
+            if (saved) {
+                banner.classList.remove('hidden')
+            } else {
+                banner.classList.add('hidden')
+            }
+        }
+        
+        function loadSavedResult() {
+            const savedRaw = localStorage.getItem('financial_flow_test_result')
+            if (!savedRaw) {
+                alert('Сохранённый результат не найден')
+                return
+            }
+            
+            const saved = JSON.parse(savedRaw)
+            
+            // Hide hero and test
+            document.getElementById('hero-section').classList.add('hidden')
+            document.getElementById('test-section').classList.add('hidden')
+            document.getElementById('results-section').classList.remove('hidden')
+            
+            // Restore dominant
+            const dominantArch = archetypes[saved.dominant]
+            
+            document.getElementById('result-emoji').innerHTML = saved.emoji || dominantArch.emoji
+            document.getElementById('result-name').innerHTML = saved.name || dominantArch.name
+            document.getElementById('result-description').innerHTML = dominantArch.description
+            document.getElementById('result-manifestation').innerHTML = dominantArch.manifestation
+            document.getElementById('result-insight').innerHTML = dominantArch.insight
+            
+            // Tips
+            const tipsContainer = document.getElementById('result-tips')
+            tipsContainer.innerHTML = ''
+            dominantArch.tips.forEach(tip => {
+                const div = document.createElement('div')
+                div.className = `flex items-start gap-x-3 text-sm`
+                div.innerHTML = `
+                    <div class="flex-shrink-0 mt-1">
+                        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                    </div>
+                    <div class="text-slate-300">${tip}</div>
+                `
+                tipsContainer.appendChild(div)
+            })
+            
+            // Restore scores
+            const container = document.getElementById('score-breakdown')
+            container.innerHTML = ''
+            
+            const total = questions.length
+            saved.scores.forEach(item => {
+                const archData = archetypes[item.arch]
+                const percentage = Math.round((item.score / total) * 100)
+                
+                const div = document.createElement('div')
+                div.className = `stat-pill px-3 py-[7px] rounded-2xl flex items-center gap-x-2.5`
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0 w-7 h-7 flex items-center justify-center text-xl">
+                        ${archData.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-medium text-xs">${archData.name}</span>
+                            <span class="text-xs font-mono text-emerald-300">${percentage}%</span>
+                        </div>
+                        
+                        <div class="h-1.5 bg-slate-700 rounded mt-1.5 overflow-hidden">
+                            <div class="h-1.5 rounded transition-all" 
+                                 style="width: ${percentage}%; background-color: ${archData.color || '#10b981'}"></div>
+                        </div>
+                    </div>
+                `
+                container.appendChild(div)
+            })
+            
+            // Add a small "Сохранено" note
+            const note = document.createElement('div')
+            note.className = 'mt-2 text-[10px] text-center text-emerald-400/70'
+            note.innerHTML = `Сохранено: ${saved.date || 'ранее'}`
+            
+            const breakdownParent = document.getElementById('score-breakdown').parentElement
+            breakdownParent.appendChild(note)
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+        
+        function clearSavedResult() {
+            localStorage.removeItem('financial_flow_test_result')
+            updateSavedBanner()
+        }
+        
+        function renderScoreBreakdown(allScores) {
+            const container = document.getElementById('score-breakdown')
+            container.innerHTML = ''
+            
+            const total = questions.length
+            
+            allScores.forEach(item => {
+                const archData = archetypes[item.arch]
+                const percentage = Math.round((item.score / total) * 100)
+                
+                const div = document.createElement('div')
+                div.className = `stat-pill px-3 py-[7px] rounded-2xl flex items-center gap-x-2.5`
+                
+                div.innerHTML = `
+                    <div class="flex-shrink-0 w-7 h-7 flex items-center justify-center text-xl">
+                        ${archData.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-baseline justify-between">
+                            <span class="font-medium text-xs">${archData.name}</span>
+                            <span class="text-xs font-mono text-emerald-300">${percentage}%</span>
+                        </div>
+                        
+                        <div class="h-1.5 bg-slate-700 rounded mt-1.5 overflow-hidden">
+                            <div class="h-1.5 rounded transition-all" 
+                                 style="width: ${percentage}%; background-color: ${archData.color || '#10b981'}"></div>
+                        </div>
+                    </div>
+                `
+                container.appendChild(div)
+            })
+        }
+        
+        function showAllArchetypes() {
+            const modal = document.getElementById('all-archetypes-modal')
+            const grid = document.getElementById('all-archetypes-grid')
+            grid.innerHTML = ''
+            
+            Object.keys(archetypes).forEach(key => {
+                const arch = archetypes[key]
+                
+                const card = document.createElement('div')
+                card.className = `section-card border border-slate-700 p-4 rounded-2xl flex gap-x-3 hover:border-slate-500 transition-colors`
+                
+                card.innerHTML = `
+                    <div class="flex-shrink-0 text-3xl w-9">${arch.emoji}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="font-semibold">${arch.name}</span>
+                        </div>
+                        <p class="text-xs leading-snug text-slate-300 mt-1.5 line-clamp-3">${arch.description}</p>
+                        
+                        <div class="mt-3">
+                            <div onclick="selectArchetypeFromModal('${key}'); event.stopImmediatePropagation();" 
+                                 class="cursor-pointer inline-flex text-xs items-center px-3 py-1 bg-slate-800 hover:bg-emerald-900/30 border border-emerald-900 text-emerald-300 transition-colors rounded-2xl text-center text-[10px]">
+                                <span>Узнать больше</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+                
+                grid.appendChild(card)
+            })
+            
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+        
+        function hideAllArchetypes() {
+            const modal = document.getElementById('all-archetypes-modal')
+            modal.classList.remove('flex')
+            modal.classList.add('hidden')
+        }
+        
+        function selectArchetypeFromModal(archKey) {
+            hideAllArchetypes()
+            
+            // Show a quick preview of that archetype
+            const arch = archetypes[archKey]
+            
+            const previewHtml = `
+                <div class="fixed inset-0 bg-black/70 flex items-center justify-center z-[80] p-5" onclick="this.remove()">
+                    <div onclick="event.stopImmediatePropagation()" class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                        <div class="flex items-start gap-3">
+                            <div class="text-5xl">${arch.emoji}</div>
+                            <div>
+                                <div class="font-bold text-xl">${arch.name}</div>
+                                <div class="text-xs text-emerald-300 mt-0.5">АРХЕТИП БЛОКА</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 text-sm text-slate-200 leading-relaxed">${arch.description}</div>
+                        
+                        <div class="mt-4">
+                            <div class="text-xs font-semibold text-emerald-300 mb-1">КАК БЛОКИРУЕТ ПОТОК:</div>
+                            <div class="text-sm text-slate-300">${arch.manifestation}</div>
+                        </div>
+                        
+                        <div class="mt-5 flex gap-x-2">
+                            <button onclick="event.target.closest('.fixed').remove(); bookConsultation('${archKey}')" 
+                                    class="flex-1 text-xs px-4 py-2.5 bg-emerald-600 text-white font-medium rounded-3xl text-center">
+                                Проработать этот блок
+                            </button>
+                            
+                            <button onclick="event.target.closest('.fixed').remove()" 
+                                    class="flex-1 text-xs px-4 py-2.5 border border-slate-600 text-slate-300 font-medium rounded-3xl">
+                                Закрыть
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `
+            
+            document.body.insertAdjacentHTML('beforeend', previewHtml)
+        }
+        
+        function bookConsultation(preSelectedArch = null) {
+            const modal = document.getElementById('booking-modal')
+            const form = document.getElementById('booking-form')
+            const archContainer = document.getElementById('booking-archetype')
+            
+            // Get current dominant if not passed
+            let archKey = preSelectedArch
+            if (!archKey) {
+                const result = calculateDominant()
+                archKey = result.dominant
+            }
+            
+            const arch = archetypes[archKey]
+            
+            // Populate header
+            archContainer.innerHTML = `
+                <div class="flex-shrink-0 text-2xl">${arch.emoji}</div>
+                <div>
+                    <div class="text-sm font-semibold">${arch.name}</div>
+                    <div class="text-emerald-300 text-xs">Твой главный блок</div>
+                </div>
+            `
+            
+            // Pre-fill the message
+            const messageField = document.getElementById('booking-message')
+            messageField.value = `Хочу освободить блок «${arch.name}» и запустить финансовый поток`
+            
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            
+            // Store current archetype in form for later use
+            form.dataset.archKey = archKey
+        }
+        
+        function hideBookingModal() {
+            const modal = document.getElementById('booking-modal')
+            modal.classList.remove('flex')
+            modal.classList.add('hidden')
+        }
+        
+        function submitBooking(e) {
+            e.preventDefault()
+            
+            const modal = document.getElementById('booking-modal')
+            const form = document.getElementById('booking-form')
+            const archKey = form.dataset.archKey || 'самозванец'
+            const arch = archetypes[archKey]
+            
+            hideBookingModal()
+            
+            // Show thank you modal
+            const thankModal = document.getElementById('thank-you-modal')
+            thankModal.classList.remove('hidden')
+            thankModal.classList.add('flex')
+            
+            // Optional: log data (for demo)
+            const name = document.getElementById('booking-name').value
+            const tg = document.getElementById('booking-tg').value
+            
+            console.log('%c[Тест] Заявка на консультацию:', 'color:#64748b', {
+                name: name,
+                telegram: tg,
+                email: document.getElementById('booking-email').value,
+                archetype: arch.name,
+                message: document.getElementById('booking-message').value
+            })
+        }
+        
+        function hideThankYou() {
+            const modal = document.getElementById('thank-you-modal')
+            modal.classList.remove('flex')
+            modal.classList.add('hidden')
+        }
+        
+        function restartTest() {
+            document.getElementById('results-section').classList.add('hidden')
+            document.getElementById('hero-section').classList.remove('hidden')
+            
+            // Reset state
+            initScores()
+            currentQuestion = 0
+            
+            // Show saved result banner again (if exists)
+            updateSavedBanner()
+            
+            // Optional: scroll to top
+            window.scrollTo(0, 0)
+        }
+        
+        function showInfoModal() {
+            const html = `
+                <div onclick="this.remove()" class="fixed inset-0 bg-black/70 z-[90] flex items-center justify-center p-4">
+                    <div onclick="event.stopImmediatePropagation()" class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl p-6">
+                        <h3 class="font-semibold text-lg">Как работает этот тест?</h3>
+                        
+                        <div class="mt-4 space-y-4 text-sm">
+                            <div>
+                                <div class="flex gap-x-3">
+                                    <div class="w-5 text-center font-bold text-emerald-400">1</div>
+                                    <div class="flex-1">Тест состоит из 12 глубоких вопросов, которые проверяют твои отношения с энергией изобилия.</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex gap-x-3">
+                                    <div class="w-5 text-center font-bold text-emerald-400">2</div>
+                                    <div class="flex-1">Каждый ответ связан с одним из 6 архетипов, которые чаще всего блокируют финансовый поток.</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex gap-x-3">
+                                    <div class="w-5 text-center font-bold text-emerald-400">3</div>
+                                    <div class="flex-1">По итогам ты получишь описание своего главного блока, проявления и первые шаги к трансформации.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-4 border-t border-slate-700 text-xs text-emerald-300">
+                            Это инструмент самопознания. Результаты не заменяют профессиональную работу с психологом или коучем.
+                        </div>
+                        
+                        <div class="mt-5 text-center">
+                            <button onclick="this.closest('.fixed').remove()" class="px-6 py-2 text-sm font-medium bg-slate-800 hover:bg-slate-700 transition-colors rounded-3xl px-5">
+                                Понятно
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `
+            document.body.insertAdjacentHTML('beforeend', html)
+        }
+        
+        // Keyboard support
+        function setupKeyboard() {
+            document.addEventListener('keydown', function(e) {
+                const testSection = document.getElementById('test-section')
+                if (testSection.classList.contains('hidden')) return
+                
+                const options = document.querySelectorAll('#options-container button')
+                
+                if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                    // If one option is selected, go next
+                    const selected = document.querySelector('#options-container button.selected')
+                    if (selected) {
+                        // already handled in selectOption
+                    }
+                }
+                
+                if ((e.key >= '1' && e.key <= '4') && options.length >= parseInt(e.key)) {
+                    e.preventDefault()
+                    const index = parseInt(e.key) - 1
+                    const opt = options[index]
+                    if (opt) {
+                        opt.click()
+                    }
+                }
+                
+                if (e.key === 'Escape') {
+                    const results = document.getElementById('results-section')
+                    if (!results.classList.contains('hidden')) {
+                        restartTest()
+                    }
+                }
+            })
+            
+            // Also allow clicking the progress bar to restart (debug / fun)
+            const progressContainer = document.querySelector('#test-section .h-1\\.5')
+            if (progressContainer) {
+                progressContainer.onclick = function() {
+                    if (!document.getElementById('test-section').classList.contains('hidden')) {
+                        const confirmed = confirm('Перезапустить тест?')
+                        if (confirmed) {
+                            document.getElementById('test-section').classList.add('hidden')
+                            document.getElementById('hero-section').classList.remove('hidden')
+                            initScores()
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Initial setup
+        function initialize() {
+            initializeTailwind()
+            setupKeyboard()
+            
+            // Make sure test and results are hidden on start
+            document.getElementById('test-section').classList.add('hidden')
+            document.getElementById('results-section').classList.add('hidden')
+            
+            // Show saved result banner if exists
+            updateSavedBanner()
+            
+            // Demo tip: uncomment if you want to auto-start in dev
+            // setTimeout(() => { document.getElementById('hero-section').classList.add('hidden'); document.getElementById('test-section').classList.remove('hidden'); initScores(); currentQuestion = 0; renderQuestion() }, 600)
+            
+            // Bonus: pre-load avatars if needed (already inline)
+            console.log('%c[Интерактивный тест] Тест на финансовый поток успешно инициализирован.', 'color:#64748b')
+        }
+        
+        // Boot
+        window.onload = initialize
+        
+        // Expose some functions for debugging / power users
+        window.FINANCIAL_TEST = {
+            restart: () => {
+                const results = document.getElementById('results-section')
+                const test = document.getElementById('test-section')
+                const hero = document.getElementById('hero-section')
+                
+                results.classList.add('hidden')
+                test.classList.add('hidden')
+                hero.classList.remove('hidden')
+            },
+            showResultsDemo: () => {
+                const hero = document.getElementById('hero-section')
+                const test = document.getElementById('test-section')
+                const results = document.getElementById('results-section')
+                
+                hero.classList.add('hidden')
+                test.classList.add('hidden')
+                results.classList.remove('hidden')
+                
+                // fake scores
+                initScores()
+                scores['самозванец'] = 7
+                scores['саботажник'] = 3
+                scores['мученица'] = 1
+                scores['хранитель_бедности'] = 1
+                
+                const result = calculateDominant()
+                const dominantArch = archetypes[result.dominant]
+                
+                document.getElementById('result-emoji').innerHTML = dominantArch.emoji
+                document.getElementById('result-name').innerHTML = dominantArch.name
+                document.getElementById('result-description').innerHTML = dominantArch.description
+                document.getElementById('result-manifestation').innerHTML = dominantArch.manifestation
+                document.getElementById('result-insight').innerHTML = dominantArch.insight
+                
+                const tipsContainer = document.getElementById('result-tips')
+                tipsContainer.innerHTML = ''
+                dominantArch.tips.forEach(tip => {
+                    const div = document.createElement('div')
+                    div.className = `flex items-start gap-x-3 text-sm`
+                    div.innerHTML = `
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                        </div>
+                        <div class="text-slate-300">${tip}</div>
+                    `
+                    tipsContainer.appendChild(div)
+                })
+                
+                renderScoreBreakdown(result.all)
+            },
+            clearSaved: () => localStorage.removeItem('financial_flow_test_result')
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a29aaf902aa4f13f',t:'MTc4NjQ4NzQzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
